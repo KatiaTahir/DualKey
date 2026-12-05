@@ -1,0 +1,572 @@
+{
+  "generated": "2026-11-13 20:28:36",
+  "data": {
+    "source": "VoxCeleb2 test subset (C:\\fvf), embeddings from the purple study + 3 s voice re-extraction",
+    "face_model": "ArcFace InsightFace w600k_r50 (ONNX, non-commercial licence), MTCNN 5-point alignment to 112x112, mean of the same 3 frames per clip",
+    "voice_model": "ECAPA-TDNN (SpeechBrain, VoxCeleb)",
+    "voice_length_app_like": "3.0 s window starting at 0.5 s",
+    "split": {
+      "train": 59,
+      "dev": 24,
+      "test": 35
+    },
+    "n_enroll_clips": 3
+  },
+  "rule": "face>=T_f AND voice>=T_v AND claimed is top fused score by >= margin",
+  "tuning": {
+    "far_target": 0.001,
+    "profiles_single_factor_far_max": {
+      "strict": 0.001,
+      "balanced": 0.01
+    },
+    "deployed_profile": "balanced"
+  },
+  "dev": {
+    "identities": 24,
+    "genuine_trials": 1063,
+    "impostor_trials": 24449,
+    "profiles": {
+      "strict": {
+        "single_factor_far_max": 0.001,
+        "face_threshold": 0.315,
+        "voice_threshold": 0.32,
+        "margin": 0.05,
+        "per_margin": {
+          "0.0": {
+            "face_threshold": 0.315,
+            "voice_threshold": 0.32,
+            "dev_far": 0.0,
+            "dev_frr": 0.03951081843838189
+          },
+          "0.02": {
+            "face_threshold": 0.315,
+            "voice_threshold": 0.32,
+            "dev_far": 0.0,
+            "dev_frr": 0.03951081843838189
+          },
+          "0.05": {
+            "face_threshold": 0.315,
+            "voice_threshold": 0.32,
+            "dev_far": 0.0,
+            "dev_frr": 0.03951081843838189
+          }
+        },
+        "single_factor_thresholds": {
+          "face_far1pct_threshold": 0.24082499742507935,
+          "voice_far1pct_threshold": 0.31509920954704285
+        },
+        "dev_far": 0.0,
+        "dev_frr": 0.03951081843838189,
+        "dev_false_accepts": 0,
+        "dev_false_rejects": 42
+      },
+      "balanced": {
+        "single_factor_far_max": 0.01,
+        "face_threshold": 0.23,
+        "voice_threshold": 0.225,
+        "margin": 0.05,
+        "per_margin": {
+          "0.0": {
+            "face_threshold": 0.23,
+            "voice_threshold": 0.225,
+            "dev_far": 0.0,
+            "dev_frr": 0.01881467544684856
+          },
+          "0.02": {
+            "face_threshold": 0.23,
+            "voice_threshold": 0.225,
+            "dev_far": 0.0,
+            "dev_frr": 0.01881467544684856
+          },
+          "0.05": {
+            "face_threshold": 0.23,
+            "voice_threshold": 0.225,
+            "dev_far": 0.0,
+            "dev_frr": 0.01881467544684856
+          }
+        },
+        "single_factor_thresholds": {
+          "face_far1pct_threshold": 0.17378197610378265,
+          "voice_far1pct_threshold": 0.22018609941005707
+        },
+        "dev_far": 0.0,
+        "dev_frr": 0.01881467544684856,
+        "dev_false_accepts": 0,
+        "dev_false_rejects": 20
+      }
+    },
+    "far": 0.0,
+    "frr": 0.01881467544684856,
+    "false_accepts": 0,
+    "false_rejects": 20,
+    "face_eer": 0.00750541944455806,
+    "voice_eer": 0.012311341977176982
+  },
+  "test": {
+    "identities": 35,
+    "conditions": {
+      "app_like": {
+        "description": "Clean face + 3 s clean voice (closest to the app)",
+        "genuine_trials": 1589,
+        "impostor_trials": 54026,
+        "far": 0.0,
+        "frr": 0.017621145374449365,
+        "false_accepts": 0,
+        "false_rejects": 28,
+        "far_ci95_bootstrap": [
+          0.0,
+          0.0
+        ],
+        "frr_ci95_bootstrap": [
+          0.01032972618942882,
+          0.02650391638136736
+        ],
+        "far_ci95_exact": [
+          0.0,
+          6.827737606293171e-05
+        ],
+        "frr_ci95_exact": [
+          0.011740249087870348,
+          0.02536739100533849
+        ],
+        "face_only": {
+          "far": 0.0009810091437456039,
+          "frr": 0.008181246066708621,
+          "eer": 0.006876318809462111
+        },
+        "voice_only": {
+          "far": 0.012419945951949061,
+          "frr": 0.015733165512901194,
+          "eer": 0.015205641728056862
+        }
+      },
+      "app_like_strict": {
+        "description": "Same as app_like, STRICT profile thresholds (not deployed)",
+        "genuine_trials": 1589,
+        "impostor_trials": 54026,
+        "far": 0.0,
+        "frr": 0.05852737570799249,
+        "false_accepts": 0,
+        "false_rejects": 93,
+        "far_ci95_bootstrap": [
+          0.0,
+          0.0
+        ],
+        "frr_ci95_bootstrap": [
+          0.03853442830069488,
+          0.08222851754635437
+        ],
+        "far_ci95_exact": [
+          0.0,
+          6.827737606293171e-05
+        ],
+        "frr_ci95_exact": [
+          0.047495731349387726,
+          0.0712229847073831
+        ],
+        "face_only": {
+          "far": 1.8509606485766114e-05,
+          "frr": 0.013215859030837005,
+          "eer": 0.006876318809462111
+        },
+        "voice_only": {
+          "far": 0.0014067300929182245,
+          "frr": 0.054122089364380115,
+          "eer": 0.015205641728056862
+        }
+      },
+      "clean_10s_voice": {
+        "description": "Clean face + up to 10 s clean voice (study setting)",
+        "genuine_trials": 1589,
+        "impostor_trials": 54026,
+        "far": 0.0,
+        "frr": 0.011957205789804859,
+        "false_accepts": 0,
+        "false_rejects": 19,
+        "far_ci95_bootstrap": [
+          0.0,
+          0.0
+        ],
+        "frr_ci95_bootstrap": [
+          0.006426528968983372,
+          0.01842780157930742
+        ],
+        "far_ci95_exact": [
+          0.0,
+          6.827737606293171e-05
+        ],
+        "frr_ci95_exact": [
+          0.00721394809435572,
+          0.018609924439963867
+        ],
+        "face_only": {
+          "far": 0.0009810091437456039,
+          "frr": 0.008181246066708621,
+          "eer": 0.006876318809462111
+        },
+        "voice_only": {
+          "far": 0.016103357642616518,
+          "frr": 0.010069225928256766,
+          "eer": 0.012040499018990857
+        }
+      },
+      "dark": {
+        "description": "Dark face (brightness x0.3 + sensor noise) + 3 s clean voice",
+        "genuine_trials": 1589,
+        "impostor_trials": 54026,
+        "far": 0.0,
+        "frr": 0.02391441157960983,
+        "false_accepts": 0,
+        "false_rejects": 38,
+        "far_ci95_bootstrap": [
+          0.0,
+          0.0
+        ],
+        "frr_ci95_bootstrap": [
+          0.015479477195110274,
+          0.03459777124136116
+        ],
+        "far_ci95_exact": [
+          0.0,
+          6.827737606293171e-05
+        ],
+        "frr_ci95_exact": [
+          0.016977546154525038,
+          0.03267776085090964
+        ],
+        "face_only": {
+          "far": 0.0012031244215747973,
+          "frr": 0.015103838892385148,
+          "eer": 0.011457446414689224
+        },
+        "voice_only": {
+          "far": 0.012419945951949061,
+          "frr": 0.015733165512901194,
+          "eer": 0.015205641728056862
+        }
+      },
+      "snr10": {
+        "description": "Voice with white noise at 10 dB SNR (10 s clips)",
+        "genuine_trials": 1589,
+        "impostor_trials": 54026,
+        "far": 0.0,
+        "frr": 0.028949024543738155,
+        "false_accepts": 0,
+        "false_rejects": 46,
+        "far_ci95_bootstrap": [
+          0.0,
+          0.0
+        ],
+        "frr_ci95_bootstrap": [
+          0.01780791097651563,
+          0.04231023355869699
+        ],
+        "far_ci95_exact": [
+          0.0,
+          6.827737606293171e-05
+        ],
+        "frr_ci95_exact": [
+          0.021270589819412527,
+          0.03842663870813062
+        ],
+        "face_only": {
+          "far": 0.0009810091437456039,
+          "frr": 0.008181246066708621,
+          "eer": 0.006876318809462111
+        },
+        "voice_only": {
+          "far": 0.013104801391922407,
+          "frr": 0.027690371302706105,
+          "eer": 0.020110687446784882
+        }
+      },
+      "snr5": {
+        "description": "Voice with white noise at 5 dB SNR (10 s clips)",
+        "genuine_trials": 1589,
+        "impostor_trials": 54026,
+        "far": 0.0,
+        "frr": 0.05412208936438012,
+        "false_accepts": 0,
+        "false_rejects": 86,
+        "far_ci95_bootstrap": [
+          0.0,
+          0.0
+        ],
+        "frr_ci95_bootstrap": [
+          0.03808183622938778,
+          0.07091109957113469
+        ],
+        "far_ci95_exact": [
+          0.0,
+          6.827737606293171e-05
+        ],
+        "frr_ci95_exact": [
+          0.04351544770743796,
+          0.0664114207718122
+        ],
+        "face_only": {
+          "far": 0.0009810091437456039,
+          "frr": 0.008181246066708621,
+          "eer": 0.006876318809462111
+        },
+        "voice_only": {
+          "far": 0.012531003590863659,
+          "frr": 0.05223410950283197,
+          "eer": 0.027856957761078
+        }
+      },
+      "snr0": {
+        "description": "Voice with white noise at 0 dB SNR (10 s clips)",
+        "genuine_trials": 1589,
+        "impostor_trials": 54026,
+        "far": 0.0,
+        "frr": 0.12208936438011331,
+        "false_accepts": 0,
+        "false_rejects": 194,
+        "far_ci95_bootstrap": [
+          0.0,
+          0.0
+        ],
+        "frr_ci95_bootstrap": [
+          0.0945698615193479,
+          0.15157457612695172
+        ],
+        "far_ci95_exact": [
+          0.0,
+          6.827737606293171e-05
+        ],
+        "frr_ci95_exact": [
+          0.1063869537486795,
+          0.1392025020682496
+        ],
+        "face_only": {
+          "far": 0.0009810091437456039,
+          "frr": 0.008181246066708621,
+          "eer": 0.006876318809462111
+        },
+        "voice_only": {
+          "far": 0.010513456483915152,
+          "frr": 0.12083071113908118,
+          "eer": 0.043164402324806575
+        }
+      },
+      "snr10_3s": {
+        "description": "3 s voice with white noise at 10 dB SNR + clean face",
+        "genuine_trials": 1589,
+        "impostor_trials": 54026,
+        "far": 0.0,
+        "frr": 0.07111390811831342,
+        "false_accepts": 0,
+        "false_rejects": 113,
+        "far_ci95_bootstrap": [
+          0.0,
+          0.0
+        ],
+        "frr_ci95_bootstrap": [
+          0.05181034440422002,
+          0.0920917383338155
+        ],
+        "far_ci95_exact": [
+          0.0,
+          6.827737606293171e-05
+        ],
+        "frr_ci95_exact": [
+          0.05896397772159483,
+          0.08487563215741548
+        ],
+        "face_only": {
+          "far": 0.0009810091437456039,
+          "frr": 0.008181246066708621,
+          "eer": 0.006876318809462111
+        },
+        "voice_only": {
+          "far": 0.00956946655314108,
+          "frr": 0.06985525487728131,
+          "eer": 0.031086884092844186
+        }
+      },
+      "snr5_3s": {
+        "description": "3 s voice with white noise at 5 dB SNR + clean face",
+        "genuine_trials": 1589,
+        "impostor_trials": 54026,
+        "far": 0.0,
+        "frr": 0.13404657016991817,
+        "false_accepts": 0,
+        "false_rejects": 213,
+        "far_ci95_bootstrap": [
+          0.0,
+          0.0
+        ],
+        "frr_ci95_bootstrap": [
+          0.10352260376723076,
+          0.16764058563967604
+        ],
+        "far_ci95_exact": [
+          0.0,
+          6.827737606293171e-05
+        ],
+        "frr_ci95_exact": [
+          0.1176679490628875,
+          0.1517899644058448
+        ],
+        "face_only": {
+          "far": 0.0009810091437456039,
+          "frr": 0.008181246066708621,
+          "eer": 0.006876318809462111
+        },
+        "voice_only": {
+          "far": 0.008495909376966647,
+          "frr": 0.13278791692888608,
+          "eer": 0.04367341650316514
+        }
+      },
+      "snr0_3s": {
+        "description": "3 s voice with white noise at 0 dB SNR + clean face",
+        "genuine_trials": 1589,
+        "impostor_trials": 54026,
+        "far": 0.0,
+        "frr": 0.2479546884833228,
+        "false_accepts": 0,
+        "false_rejects": 394,
+        "far_ci95_bootstrap": [
+          0.0,
+          0.0
+        ],
+        "frr_ci95_bootstrap": [
+          0.19923876925533746,
+          0.2968230868843771
+        ],
+        "far_ci95_exact": [
+          0.0,
+          6.827737606293171e-05
+        ],
+        "frr_ci95_exact": [
+          0.22688926779251736,
+          0.26995535135094834
+        ],
+        "face_only": {
+          "far": 0.0009810091437456039,
+          "frr": 0.008181246066708621,
+          "eer": 0.006876318809462111
+        },
+        "voice_only": {
+          "far": 0.007496390626735276,
+          "frr": 0.24669603524229075,
+          "eer": 0.07130825898641395
+        }
+      }
+    }
+  },
+  "deployed": {
+    "face_threshold": 0.23,
+    "voice_threshold": 0.225,
+    "margin": 0.05,
+    "far_target": 0.001,
+    "face_model": "arcface",
+    "tuned_on": "dev",
+    "condition": "app_like",
+    "profile": "balanced"
+  },
+  "summary": {
+    "test_far": 0.0,
+    "test_frr": 0.017621145374449365,
+    "test_far_ci95": [
+      0.0,
+      0.0
+    ],
+    "test_frr_ci95": [
+      0.01032972618942882,
+      0.02650391638136736
+    ],
+    "n_test_identities": 35,
+    "n_genuine": 1589,
+    "n_impostor": 54026,
+    "condition": "app_like"
+  },
+  "summary_by_profile": {
+    "strict": {
+      "test_far": 0.0,
+      "test_frr": 0.05852737570799249,
+      "test_far_ci95": [
+        0.0,
+        0.0
+      ],
+      "test_frr_ci95": [
+        0.03853442830069488,
+        0.08222851754635437
+      ],
+      "n_test_identities": 35,
+      "n_genuine": 1589,
+      "n_impostor": 54026,
+      "condition": "app_like"
+    },
+    "balanced": {
+      "test_far": 0.0,
+      "test_frr": 0.017621145374449365,
+      "test_far_ci95": [
+        0.0,
+        0.0
+      ],
+      "test_frr_ci95": [
+        0.01032972618942882,
+        0.02650391638136736
+      ],
+      "n_test_identities": 35,
+      "n_genuine": 1589,
+      "n_impostor": 54026,
+      "condition": "app_like"
+    }
+  },
+  "limits": [
+    "VoxCeleb2 is celebrity interview video, not laptop-webcam/microphone data; real webcam FRR may differ.",
+    "The face models were trained on large celebrity datasets (FaceNet: VGGFace2; ArcFace w600k_r50: WebFace600K) and ECAPA on VoxCeleb; these may contain the test identities, so the numbers can be optimistic.",
+    "Dark condition: clips where no face was detected after darkening are scored as rejections (counted in FRR).",
+    "Only zero-effort impostors (other real people) are tested. Presentation attacks are covered separately by eval/spoof_check.py (simulated) and need real printed-photo / phone-replay tests.",
+    "The voice is free interview speech, not the app's spoken digits; the 3 s window only matches the length.",
+    "The best-match rule is evaluated with all test identities enrolled (gallery of 35); the app gallery is smaller.",
+    "Bootstrap CIs resample identities with the gallery fixed; exact CIs treat trials as independent (optimistic).",
+    "A FAR of 0 false accepts means 'below about 3/N', not zero; see the exact upper bound.",
+    "Anti-spoofing is not part of these numbers. The AASIST synthetic-voice screen runs at a cut-off that lets 95% of genuine DEV speech pass and caught only about half of Windows TTS clips in eval/calibrate_pad.py, so it is advisory strength; the random digits and the ECAPA voice match are the main voice defences."
+  ],
+  "runtime_s": 10.4,
+  "arcface": {
+    "license": "InsightFace pretrained models: non-commercial research use only",
+    "model": "buffalo_l w600k_r50 (ONNX), MTCNN 5-point alignment, 112x112",
+    "clips_with_face": 2884,
+    "clips": 2884,
+    "profile": "balanced",
+    "facenet": {
+      "face_threshold": 0.435,
+      "voice_threshold": 0.225,
+      "margin": 0.05,
+      "test_far": 0.0,
+      "test_frr": 0.029578351164254224,
+      "false_accepts": 0,
+      "false_rejects": 47,
+      "genuine": 1589,
+      "impostor": 54026,
+      "face_only_test_eer": 0.01378040202865287
+    },
+    "arcface": {
+      "face_threshold": 0.23,
+      "voice_threshold": 0.225,
+      "margin": 0.05,
+      "test_far": 0.0,
+      "test_frr": 0.017621145374449365,
+      "false_accepts": 0,
+      "false_rejects": 28,
+      "genuine": 1589,
+      "impostor": 54026,
+      "face_only_test_eer": 0.006876318809462111
+    },
+    "frr_difference_facenet_minus_arcface": {
+      "observed": 0.011957205789804859,
+      "ci95": [
+        0.005612657839826187,
+        0.01989979847738468
+      ]
+    },
+    "decision": "switch to ArcFace",
+    "note": "Same clips, same protocol (balanced profile, tuned on DEV). TEST AND-rule FRR: FaceNet 2.96% vs ArcFace 1.76% (difference 95% CI 0.56 to 1.99 pp); TEST FAR: FaceNet 0.000% vs ArcFace 0.000%. Face-only TEST EER: FaceNet 1.38% vs ArcFace 0.69%. Decision: switch to ArcFace. ArcFace weights are licensed for non-commercial research only."
+  }
+}

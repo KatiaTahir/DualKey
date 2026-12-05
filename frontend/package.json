@@ -1,0 +1,29 @@
+{
+  "name": "dualkey-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 8601",
+    "mock": "node mock/server.mjs",
+    "shots": "npm run build && node scripts/screens.mjs",
+    "shots:staged": "npm run build && node scripts/screens.mjs --real-camera --no-autopilot",
+    "media": "python scripts/make_fake_media.py",
+    "fps": "node scripts/fps.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs"
+  },
+  "dependencies": {
+    "preact": "^11.2.0"
+  },
+  "devDependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/space-grotesk": "^5.3.0",
+    "@preact/preset-vite": "^2.10.6",
+    "lighthouse": "^13.6.0",
+    "playwright": "^1.65.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  }
+}

@@ -1,0 +1,33 @@
+# AI model weights (too big for GitHub, see README)
+models/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# Node
+node_modules/
+
+# Local data and logs
+*.sqlite3
+*.log
+*.err
+eval/cache/
+
+# Reports, papers, slides and images (kept locally, not in the repo)
+docs/
+*.pdf
+*.pptx
+*.docx
+*.png
+API.md
+READ_ME_FIRST.txt
+eval/*.md
+eval/spoof_results.json
+eval/perf.json
+frontend/scripts/paper_pdf.mjs
+frontend/scripts/poster.mjs
+frontend/scripts/pdf.mjs
